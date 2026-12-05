@@ -30,6 +30,8 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.StackPane;
 
 public class MainController {
 
@@ -54,6 +56,12 @@ public class MainController {
     private Label formulaLabel;
 
     @FXML
+    private StackPane viewPane;
+
+    @FXML
+    private ToggleButton spinButton;
+
+    @FXML
     private Button saveButton;
 
     @FXML
@@ -72,11 +80,15 @@ public class MainController {
     private TableColumn<Calculation, Calculation> volumeColumn;
 
     private final HistoryFile historyFile = new HistoryFile(HistoryFile.defaultPath());
+    private PyramidView pyramidView;
 
     private Calculation current;
 
     @FXML
     void initialize() {
+        pyramidView = new PyramidView(300, 280);
+        viewPane.getChildren().add(0, pyramidView.getNode());
+
         unitChoice.getItems().setAll(LengthUnit.values());
         unitChoice.setValue(LengthUnit.CM);
 
@@ -87,6 +99,11 @@ public class MainController {
         heightField.textProperty().addListener((observable, oldText, newText) -> update());
         unitChoice.valueProperty().addListener((observable, oldUnit, newUnit) -> update());
         update();
+    }
+
+    @FXML
+    void onClickSpinButton(ActionEvent event) {
+        pyramidView.setSpinning(spinButton.isSelected());
     }
 
     @FXML
@@ -164,6 +181,7 @@ public class MainController {
         volumeLabel.setText(volumeText);
         formulaLabel.setText("V = 1/3 · " + Formats.number(calculation.pyramid().side()) + "² · "
                 + Formats.number(calculation.pyramid().height()) + " = " + volumeText);
+        pyramidView.show(calculation.pyramid());
         current = calculation;
         saveButton.setDisable(false);
     }
@@ -172,6 +190,7 @@ public class MainController {
         messageLabel.setText(message);
         volumeLabel.setText("–");
         formulaLabel.setText("");
+        pyramidView.clear();
         current = null;
         saveButton.setDisable(true);
     }

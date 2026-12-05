@@ -62,6 +62,13 @@
     -fx-text-fill: #4a4a4a;
 }
 
+.view-pane {
+    -fx-background-color: linear-gradient(to bottom, #f7f3ea, #ece5d6);
+    -fx-background-radius: 8;
+    -fx-border-color: #e4e0d6;
+    -fx-border-radius: 8;
+}
+
 .section-title {
     -fx-font-size: 15px;
     -fx-font-weight: bold;

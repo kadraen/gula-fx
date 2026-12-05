@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+File: mainScene.fxml
+Author: Kazi Máté Benjámin
+Copyright: 2026, Kazi Máté Benjámin
+Group: Szoft II-E
+Date: 2026-12-05
+Github: https://github.com/kadraen/
+Licenc: MIT
+-->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="main" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.MainController">
+   <top>
+      <VBox styleClass="header">
+         <children>
+            <Label styleClass="title" text="Négyzet alapú gúla térfogata" />
+            <Label styleClass="subtitle" text="V = 1/3 · a² · h" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="20.0">
+         <children>
+            <HBox spacing="24.0">
+               <children>
+                  <VBox prefWidth="320.0" spacing="12.0">
+                     <children>
+                        <GridPane hgap="12.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="120.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Az alap oldala (a)" />
+                              <TextField fx:id="sideField" promptText="például 3" GridPane.columnIndex="1" />
+                              <Label text="Magasság (h)" GridPane.rowIndex="1" />
+                              <TextField fx:id="heightField" promptText="például 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Mértékegység" GridPane.rowIndex="2" />
+                              <ChoiceBox fx:id="unitChoice" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+                        <Label fx:id="messageLabel" minHeight="-Infinity" styleClass="message" wrapText="true" />
+                        <VBox styleClass="result-box">
+                           <children>
+                              <Label styleClass="result-caption" text="Térfogat" />
+                              <Label fx:id="volumeLabel" styleClass="result" text="–" />
+                              <Label fx:id="formulaLabel" styleClass="formula" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox spacing="8.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label styleClass="section-title" text="Előzmények" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="saveButton" defaultButton="true" mnemonicParsing="false" onAction="#onClickSaveButton" text="Mentés" />
+                        <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#onClickDeleteButton" text="Kijelölt törlése" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="historyTable" prefHeight="170.0">
+                     <columns>
+                        <TableColumn fx:id="sideColumn" text="Alap oldala (a)" />
+                        <TableColumn fx:id="heightColumn" text="Magasság (h)" />
+                        <TableColumn fx:id="volumeColumn" text="Térfogat (V)" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS" />
+                     </columnResizePolicy>
+                     <placeholder>
+                        <Label text="Még nem mentettél el semmit, nyomj entert vagy a mentés gombot"/>
+                     </placeholder>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox styleClass="buttons">
+         <children>
+            <Button mnemonicParsing="false" onAction="#onClickResetButton" prefWidth="90.0" text="Töröl" />
+            <Button mnemonicParsing="false" onAction="#onClickAboutButton" prefWidth="90.0" text="Névjegy" />
+            <Button mnemonicParsing="false" onAction="#onClickExitButton" prefWidth="90.0" text="Kilépés" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

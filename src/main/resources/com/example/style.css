@@ -1,0 +1,79 @@
+/*
+* File: style.css
+* Author: Kazi Máté Benjámin
+* Copyright: 2026, Kazi Máté Benjámin
+* Group: Szoft II-E
+* Date: 2026-12-05
+* Github: https://github.com/kadraen/
+* Licenc: MIT
+*/
+
+.main {
+    -fx-padding: 22 28 20 28;
+    -fx-background-color: #fbfaf7;
+}
+
+.header {
+    -fx-spacing: 2;
+    -fx-padding: 0 0 18 0;
+}
+
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2b2b2b;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6b6b6b;
+}
+
+.text-field:error {
+    -fx-text-box-border: #d64541;
+    -fx-focus-color: #d64541;
+    -fx-faint-focus-color: #d6454122;
+}
+
+.message {
+    -fx-text-fill: #d64541;
+}
+
+.result-box {
+    -fx-spacing: 4;
+    -fx-padding: 14 16 14 16;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e4e0d6;
+    -fx-border-radius: 8;
+}
+
+.result-caption {
+    -fx-text-fill: #6b6b6b;
+}
+
+.result {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8a5a00;
+}
+
+.formula {
+    -fx-text-fill: #4a4a4a;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2b2b2b;
+}
+
+.number-column {
+    -fx-alignment: center-right;
+}
+
+.buttons {
+    -fx-spacing: 10;
+    -fx-padding: 18 0 0 0;
+    -fx-alignment: center-right;
+}
